@@ -1,0 +1,22 @@
+	LDAB #1
+	LDS #$00FF
+
+LOOP STAB $50,X
+	 PSHB
+	 INCB
+	 INX
+	 CPX #16
+	 BNE LOOP
+	 BEQ COPY
+
+COPY PULB
+	 STAB $6F,X
+	 DEX
+	 CPX #0
+	 BNE COPY
+	 .END
+
+
+	
+
+	
