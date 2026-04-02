@@ -1,0 +1,29 @@
+	  LDAA 	#23
+	  LDAB 	#54
+	  STAA 	$50
+	  STAB 	$51
+	  LDAA 	#12
+	  LDAB 	#90
+	  STAA 	$52
+	  STAB 	$53
+
+LOOP  LDAA 	$50,X
+	  ANDA 	#1
+	  BNE  	ODD
+	  BEQ  	EVEN
+
+ODD   LDAA 	$50,X
+	  ASLA
+	  STAA 	$60,X
+	  BRA  	CHECK
+
+EVEN  LDAA 	$50,X
+	  LSRA
+	  STAA 	$60,X
+	  BRA  	CHECK
+
+CHECK INX
+	  CPX 	#4
+	  BNE 	LOOP
+	 
+	 .END
